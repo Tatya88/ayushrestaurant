@@ -1,7 +1,14 @@
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom';
+
 import SuperAdminDashboard from './SuperAdminDashboard';
 import OwnerDashboard from './OwnerDashboard';
+import KitchenDashboard from './KitchenDashboard';
 
 export default function App() {
   return (
@@ -9,19 +16,31 @@ export default function App() {
       <Routes>
         <Route
           path="/"
-          element={<Navigate to="/super-admin/dashboard" replace />}
+          element={
+            <Navigate to="/super-admin/dashboard" replace />
+          }
         />
+
         <Route
           path="/super-admin/dashboard"
           element={<SuperAdminDashboard />}
         />
+
         <Route
           path="/owner/dashboard"
           element={<OwnerDashboard />}
         />
+
+        <Route
+          path="/kitchen/dashboard"
+          element={<KitchenDashboard />}
+        />
+
         <Route
           path="*"
-          element={<Navigate to="/super-admin/dashboard" replace />}
+          element={
+            <Navigate to="/super-admin/dashboard" replace />
+          }
         />
       </Routes>
     </BrowserRouter>
