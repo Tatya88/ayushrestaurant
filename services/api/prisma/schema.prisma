@@ -1,7 +1,9 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// ======================================================
+// EBIZ RestaurantOS
+// PostgreSQL Database Schema
+// Prisma 7
+// Initial Restaurant, POS, Order and Kitchen KOT Models
+// ======================================================
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +12,259 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ======================================================
+// ENUMS
+// ======================================================
+
+enum DiningTableStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+}
+
+enum OrderStatus {
+  CONFIRMED
+  PREPARING
+  READY
+  SERVED
+  CANCELLED
+}
+
+enum KitchenTicketStatus {
+  NEW
+  PREPARING
+  READY
+  SERVED
+  CANCELLED
+}
+
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+  DELIVERY
+}
+
+// ======================================================
+// RESTAURANT
+// ======================================================
+
+model Restaurant {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branches       Branch[]
+  menuCategories MenuCategory[]
+  menuItems      MenuItem[]
+  diningTables   DiningTable[]
+  orders         Order[]
+  kitchenTickets KitchenTicket[]
+}
+
+// ======================================================
+// BRANCH
+// ======================================================
+
+model Branch {
+  id           String   @id @default(uuid())
+  restaurantId String
+  name         String
+  code         String
+  address      String?
+  phone        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  diningTables   DiningTable[]
+  orders         Order[]
+  kitchenTickets KitchenTicket[]
+
+  @@unique([restaurantId, code])
+  @@unique([restaurantId, id])
+  @@index([restaurantId])
+}
+
+// ======================================================
+// MENU CATEGORY
+// ======================================================
+
+model MenuCategory {
+  id           String   @id @default(uuid())
+  restaurantId String
+  name         String
+  description  String?
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  items MenuItem[]
+
+  @@unique([restaurantId, id])
+  @@index([restaurantId])
+}
+
+// ======================================================
+// MENU ITEM
+// ======================================================
+
+model MenuItem {
+  id           String   @id @default(uuid())
+  restaurantId String
+  categoryId   String
+  name         String
+  description  String?
+  price        Decimal  @db.Decimal(12, 2)
+  isAvailable  Boolean  @default(true)
+  isVegetarian Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  category MenuCategory @relation(fields: [restaurantId, categoryId], references: [restaurantId, id])
+
+  orderItems OrderItem[]
+
+  @@unique([restaurantId, id])
+  @@index([restaurantId, categoryId])
+}
+
+// ======================================================
+// DINING TABLE
+// ======================================================
+
+model DiningTable {
+  id           String            @id @default(uuid())
+  restaurantId String
+  branchId     String
+  name         String
+  capacity     Int               @default(4)
+  status       DiningTableStatus @default(AVAILABLE)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  branch Branch @relation(fields: [restaurantId, branchId], references: [restaurantId, id])
+
+  orders Order[]
+
+  @@unique([branchId, name])
+  @@unique([restaurantId, branchId, id])
+  @@index([restaurantId, branchId])
+}
+
+// ======================================================
+// ORDER
+// ======================================================
+
+model Order {
+  id           String      @id @default(uuid())
+  restaurantId String
+  branchId     String
+  tableId      String?
+  orderNumber  String
+  orderType    OrderType   @default(DINE_IN)
+  status       OrderStatus @default(CONFIRMED)
+  subtotal     Decimal     @db.Decimal(12, 2)
+  totalAmount  Decimal     @db.Decimal(12, 2)
+  notes        String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  branch Branch @relation(fields: [restaurantId, branchId], references: [restaurantId, id])
+
+  table DiningTable? @relation(fields: [restaurantId, branchId, tableId], references: [restaurantId, branchId, id])
+
+  items         OrderItem[]
+  kitchenTicket KitchenTicket?
+
+  @@unique([branchId, orderNumber])
+  @@unique([restaurantId, branchId, id])
+  @@index([restaurantId, branchId, status])
+  @@index([createdAt])
+}
+
+// ======================================================
+// ORDER ITEM
+// ======================================================
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  unitPrice  Decimal  @db.Decimal(12, 2)
+  lineTotal  Decimal  @db.Decimal(12, 2)
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+
+  kitchenTicketItems KitchenTicketItem[]
+
+  @@index([orderId])
+}
+
+// ======================================================
+// KITCHEN TICKET
+// ======================================================
+
+model KitchenTicket {
+  id           String              @id @default(uuid())
+  restaurantId String
+  branchId     String
+  orderId      String              @unique
+  ticketNumber String
+  status       KitchenTicketStatus @default(NEW)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  startedAt    DateTime?
+  readyAt      DateTime?
+  servedAt     DateTime?
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+
+  branch Branch @relation(fields: [restaurantId, branchId], references: [restaurantId, id])
+
+  order Order @relation(fields: [restaurantId, branchId, orderId], references: [restaurantId, branchId, id])
+
+  items KitchenTicketItem[]
+
+  @@unique([restaurantId, branchId, orderId])
+  @@unique([branchId, ticketNumber])
+  @@index([restaurantId, branchId, status])
+  @@index([createdAt])
+}
+
+// ======================================================
+// KITCHEN TICKET ITEM
+// ======================================================
+
+model KitchenTicketItem {
+  id              String @id @default(uuid())
+  kitchenTicketId String
+  orderItemId     String
+  quantity        Int
+
+  kitchenTicket KitchenTicket @relation(fields: [kitchenTicketId], references: [id], onDelete: Cascade)
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id])
+
+  @@unique([kitchenTicketId, orderItemId])
 }
