@@ -4,14 +4,21 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
 import { PrismaModule } from './prisma/prisma.module';
+
 import { OrdersModule } from './orders/orders.module';
 import { KitchenModule } from './kitchen/kitchen.module';
+
+import { MenuModule } from './menu/menu.module';
+
+import { DiningTablesModule } from './dining-tables/dining-tables.module';
 
 @Module({
   imports: [
     PrismaModule,
     OrdersModule,
     KitchenModule,
+    MenuModule,
+    DiningTablesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
