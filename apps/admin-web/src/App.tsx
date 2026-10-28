@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Navigate,
@@ -9,6 +8,7 @@ import {
 import SuperAdminDashboard from './SuperAdminDashboard';
 import OwnerDashboard from './OwnerDashboard';
 import KitchenDashboard from './KitchenDashboard';
+import KitchenLiveDashboard from './KitchenLiveDashboard';
 
 export default function App() {
   return (
@@ -17,7 +17,10 @@ export default function App() {
         <Route
           path="/"
           element={
-            <Navigate to="/super-admin/dashboard" replace />
+            <Navigate
+              to="/super-admin/dashboard"
+              replace
+            />
           }
         />
 
@@ -37,9 +40,17 @@ export default function App() {
         />
 
         <Route
+          path="/kitchen/live"
+          element={<KitchenLiveDashboard />}
+        />
+
+        <Route
           path="*"
           element={
-            <Navigate to="/super-admin/dashboard" replace />
+            <Navigate
+              to="/super-admin/dashboard"
+              replace
+            />
           }
         />
       </Routes>
