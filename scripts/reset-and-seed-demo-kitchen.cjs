@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcrypt');
 
-const DB_URL = process.env.DATABASE_URL || 'postgresql://ebizdev:Ram%4088@localhost:5433/ebiz_restaurantos?schema=public';
+const DB_URL = process.env.DATABASE_URL || 'postgresql://ebizdev:password@localhost:5433/ebiz_restaurantos?schema=public';
 
 // Generate strong cryptographic 24-char password
 function generateSecurePassword() {

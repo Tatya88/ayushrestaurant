@@ -15,8 +15,8 @@
 - **Request Body**:
 ```json
 {
-  "email": "owner@saihotel.test",
-  "password": "Password123!"
+  "email": "owner.demo@ebiz-restaurantos.internal",
+  "password": "<configured-vault-password>"
 }
 ```
 - **Success Response (200 OK)**:

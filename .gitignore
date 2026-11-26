@@ -60,3 +60,5 @@ backups/
 *.dump
 *owner-credentials-vault*.json
 *.pdf
+Microsoft/
+**/Microsoft/

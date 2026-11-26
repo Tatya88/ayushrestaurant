@@ -59,7 +59,7 @@ To register in Antigravity or Claude Desktop:
       "command": "node",
       "args": ["services/api/dist/mcp/server.js"],
       "env": {
-        "DATABASE_URL": "postgresql://ebizdev:Ram@88@localhost:5433/ebiz_restaurantos?schema=public",
+        "DATABASE_URL": "postgresql://ebizdev:<your-postgres-password>@localhost:5433/ebiz_restaurantos?schema=public",
         "JWT_SECRET": "your-development-jwt-secret"
       }
     }

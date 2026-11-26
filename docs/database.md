@@ -86,4 +86,4 @@ npm --prefix services/api run prisma:migrate
 # Seed Deterministic Test Fixtures
 npm --prefix services/api run prisma:seed
 ```
-Seeder automatically provisions test accounts for Sai Hotel Group (Pune, Mumbai, Nashik) with hashed passwords (`Password123!`).
+Seeder automatically provisions test accounts for RestaurantOS Demo Kitchen with cryptographic bcrypt passwords stored in the private handover vault.

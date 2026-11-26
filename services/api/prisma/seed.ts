@@ -73,7 +73,8 @@ async function main() {
   console.log(`✓ Branch: ${branch.name} (${branch.id})`);
 
   // 3. Users & Staff Profiles
-  const passwordHash = await bcrypt.hash('Password123!', 10);
+  const seedPassword = process.env.DEMO_USER_PASSWORD || 'DevDemoPass#2026';
+  const passwordHash = await bcrypt.hash(seedPassword, 10);
 
   const demoUsers: SeedUser[] = [
     {

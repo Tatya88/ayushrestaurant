@@ -12,7 +12,7 @@
 - **Symptom**: `docker compose up` fails with `port is already allocated: 0.0.0.0:5432`.
 - **Root Cause**: A local Windows PostgreSQL service is running on default port 5432.
 - **Fix**: The compose file binds Postgres to host port `5433` (`127.0.0.1:5433:5432`). Verify `.env` contains:
-  `DATABASE_URL="postgresql://ebizdev:Ram@88@localhost:5433/ebiz_restaurantos?schema=public"`
+  `DATABASE_URL="postgresql://ebizdev:<your-postgres-password>@localhost:5433/ebiz_restaurantos?schema=public"`
 
 ### Trap 2: Thermal Printer Offline / Paper Out
 - **Symptom**: Cashier clicks "Print Bill", but printer does not feed paper.

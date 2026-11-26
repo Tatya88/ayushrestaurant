@@ -40,7 +40,7 @@ npm --prefix apps/admin-web run dev
 - **Port**: `5433` (mapped from standard container 5432 to prevent conflict with local Postgres instances)
 - **User**: `ebizdev`
 - **Database**: `ebiz_restaurantos`
-- **Environment**: Defined in `infra/.env` (`POSTGRES_PASSWORD=Ram@88`)
+- **Environment**: Defined in `infra/.env` (`POSTGRES_PASSWORD=<your-postgres-password>`)
 
 ### Redis Container
 - **Port**: `6379`
@@ -50,16 +50,16 @@ npm --prefix apps/admin-web run dev
 
 ## 3. Seed Accounts & Credentials
 
-The seed script creates the complete Sai Hotel Group hierarchy with the default password `Password123!`:
+The seed script creates the canonical `RestaurantOS Demo Kitchen` hierarchy with cryptographic passphrases stored in the secure handover vault (`backups/owner-credentials-vault.json`):
 
 | Email | Role | Accessible Stations |
 | :--- | :--- | :--- |
-| `superadmin@ebiz.test` | `PLATFORM_ADMIN` | Global Tenants, Outlets, Subscriptions |
-| `owner@saihotel.test` | `ORGANIZATION_OWNER` | Multi-branch analytics, Live Orders, Staff, Settings |
-| `manager@saihotel.test` | `BRANCH_MANAGER` | Pune Branch Floor, Staff Shifts, Tables, POS |
-| `cashier@saihotel.test` | `CASHIER` | Cashier Billing POS (`/billing`), Receipt Printing |
-| `waiter@saihotel.test` | `WAITER` | Table Order POS (`/waiter/orders`), KOT Firing |
-| `kitchen@saihotel.test` | `KITCHEN_STAFF` | Kitchen KDS Kanban (`/kitchen/dashboard`), Live Stream (`/kitchen/live`) |
+| `admin.demo@ebiz-restaurantos.internal` | `PLATFORM_ADMIN` | Global Tenants, Outlets, Subscriptions |
+| `owner.demo@ebiz-restaurantos.internal` | `ORGANIZATION_OWNER` | Multi-branch analytics, Live Orders, Staff, Settings |
+| `manager.demo@ebiz-restaurantos.internal` | `BRANCH_MANAGER` | Branch Floor, Staff Shifts, Tables, POS |
+| `cashier.demo@ebiz-restaurantos.internal` | `CASHIER` | Cashier Billing POS (`/billing`), Receipt Printing |
+| `waiter.demo@ebiz-restaurantos.internal` | `WAITER` | Table Order POS (`/waiter/orders`), KOT Firing |
+| `chef.demo@ebiz-restaurantos.internal` | `KITCHEN_STAFF` | Kitchen KDS Kanban (`/kitchen/dashboard`), Live Stream (`/kitchen/live`) |
 
 ---
 
