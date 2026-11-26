@@ -54,3 +54,9 @@ redis_data/
 # Local artifacts
 tmp/
 temp/
+audit-screenshots/
+.playwright-cli/
+backups/
+*.dump
+*owner-credentials-vault*.json
+*.pdf

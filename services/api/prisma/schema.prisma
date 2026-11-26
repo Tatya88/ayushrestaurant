@@ -2,7 +2,7 @@
 // EBIZ RestaurantOS
 // PostgreSQL Database Schema
 // Prisma 7
-// Initial Restaurant, POS, Order and Kitchen KOT Models
+// Complete Restaurant, User, Auth, POS, Order & Kitchen
 // ======================================================
 
 generator client {
@@ -46,6 +46,91 @@ enum OrderType {
   DELIVERY
 }
 
+enum GovernmentIdType {
+  AADHAAR
+  PAN
+  VOTER_ID
+  PASSPORT
+}
+
+enum StaffDepartment {
+  FRONT_DESK
+  SERVICE_WAITER
+  KITCHEN
+  CASHIER
+  HOUSEKEEPING
+  MANAGEMENT
+}
+
+enum EmploymentStatus {
+  ACTIVE
+  ON_LEAVE
+  SUSPENDED
+  TERMINATED
+}
+
+enum DutyStatus {
+  ON_DUTY
+  ON_BREAK
+  OFF_DUTY
+}
+
+enum ShiftType {
+  MORNING
+  EVENING
+  NIGHT
+  SPLIT
+}
+
+enum Role {
+  PLATFORM_ADMIN
+  ORGANIZATION_OWNER
+  BRANCH_MANAGER
+  CASHIER
+  WAITER
+  KITCHEN_STAFF
+}
+
+// ======================================================
+// USER & ACCESS
+// ======================================================
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  memberships  UserBranchMembership[]
+  staffProfile StaffProfile?
+
+  @@index([email])
+}
+
+model UserBranchMembership {
+  id           String   @id @default(uuid())
+  userId       String
+  restaurantId String
+  branchId     String?
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  branch     Branch?     @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, restaurantId, branchId, role])
+  @@index([userId])
+  @@index([restaurantId, branchId])
+}
+
 // ======================================================
 // RESTAURANT
 // ======================================================
@@ -64,6 +149,7 @@ model Restaurant {
   diningTables   DiningTable[]
   orders         Order[]
   kitchenTickets KitchenTicket[]
+  memberships    UserBranchMembership[]
 }
 
 // ======================================================
@@ -86,6 +172,7 @@ model Branch {
   diningTables   DiningTable[]
   orders         Order[]
   kitchenTickets KitchenTicket[]
+  memberships    UserBranchMembership[]
 
   @@unique([restaurantId, code])
   @@unique([restaurantId, id])
@@ -267,4 +354,49 @@ model KitchenTicketItem {
   orderItem OrderItem @relation(fields: [orderItemId], references: [id])
 
   @@unique([kitchenTicketId, orderItemId])
+}
+
+// ======================================================
+// STAFF PROFILE
+// ======================================================
+
+model StaffProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+
+  // Personal
+  fullName              String
+  avatarUrl             String?
+  phone                 String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  dateOfBirth           DateTime?
+  governmentIdType      GovernmentIdType?
+  governmentIdNumber    String?
+  documentUrl           String?
+
+  // Employment
+  employeeCode     String           @unique
+  department       StaffDepartment
+  designation      String?
+  dateOfJoining    DateTime         @default(now())
+  employmentStatus EmploymentStatus @default(ACTIVE)
+  dutyStatus       DutyStatus       @default(OFF_DUTY)
+
+  // Shifts & Compensation
+  assignedShift     ShiftType?
+  weeklyOffDay      String?
+  baseSalaryPaise   Int        @default(0)
+  bankAccountNumber String?
+  ifscCode          String?
+  notes             String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([employeeCode])
+  @@index([employmentStatus])
+  @@index([dutyStatus])
 }

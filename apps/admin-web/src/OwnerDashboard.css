@@ -1454,3 +1454,263 @@
     transition: none;
   }
 }
+
+/* ======================================================
+   ESC/POS 80mm Thermal Receipt Print Styling
+   ====================================================== */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .printable-thermal-receipt,
+  .printable-thermal-receipt * {
+    visibility: visible !important;
+  }
+  .printable-thermal-receipt {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 78mm !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* ======================================================
+   POS Machine Ergonomic Touch Styles (UI UX Pro Max)
+   ====================================================== */
+.pos-touch-btn {
+  min-height: 44px;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pos-touch-btn:active {
+  transform: scale(0.97);
+}
+
+.pos-dish-card {
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.pos-dish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.pos-dish-card:active {
+  transform: scale(0.98);
+}
+
+.pos-dish-card.is-in-cart {
+  border-color: #e52432 !important;
+  background: #fffafa !important;
+  box-shadow: 0 0 0 1px #e52432, 0 4px 12px rgba(229, 36, 50, 0.1) !important;
+}
+
+.pos-stepper-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.pos-stepper-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.pos-stepper-btn:active {
+  transform: scale(0.92);
+}
+
+.pos-cash-quick-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: all 0.12s ease;
+}
+
+.pos-cash-quick-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.pos-cash-quick-btn:active {
+  transform: scale(0.95);
+}
+
+/* ======================================================
+   OWNER SUB-NAVIGATION TAB STRIP
+   ====================================================== */
+.owner-subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 0 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--owner-border);
+  scrollbar-width: thin;
+}
+
+.owner-subnav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  touch-action: manipulation;
+}
+
+.owner-subnav-tab:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.owner-subnav-tab.active {
+  background: #df2938;
+  color: #ffffff;
+  border-color: #df2938;
+  box-shadow: 0 2px 8px rgba(223, 41, 56, 0.25);
+  font-weight: 700;
+}
+
+.owner-subnav-tab.active svg {
+  color: #ffffff;
+}
+
+.owner-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.owner-subnav-tab.active .owner-tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ======================================================
+   TRI-FORM RESPONSIVE POS LAYOUTS
+   Touch POS Terminals | Mobile Handheld | Desktop Web
+   ====================================================== */
+.pos-responsive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .pos-responsive-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.pos-billing-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.4fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .pos-billing-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.pos-mobile-cart-bar {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .pos-mobile-cart-bar {
+    display: flex;
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    z-index: 990;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+.pos-touch-btn-lg {
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+  touch-action: manipulation;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.pos-touch-btn-lg:active {
+  transform: scale(0.96);
+}

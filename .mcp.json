@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "restaurantos": {
+      "command": "node",
+      "args": ["services/api/dist/mcp/server.js"],
+      "env": {
+        "DATABASE_URL": "postgresql://ebizdev:Ram@88@localhost:5433/ebiz_restaurantos?schema=public",
+        "JWT_SECRET": "your-development-jwt-secret"
+      }
+    }
+  }
+}

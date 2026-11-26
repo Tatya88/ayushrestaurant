@@ -16,6 +16,52 @@
   font: inherit;
 }
 
+.kds-live-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kds-live-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.kds-live-select-wrap:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.kds-live-select-wrap span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.05em;
+}
+
+.kds-live-select-wrap select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 18px;
+}
+
 .kds-live-header {
   min-height: 78px;
   padding: 16px 32px;
@@ -643,4 +689,206 @@
   .kds-live-action {
     width: 100%;
   }
+}
+
+/* ======================================================
+   WATERMELON UI & 21ST.DEV KDS BENTO CARDS & TACTILE CONTROLS
+   ====================================================== */
+.kds-live-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #94a3b8;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.kds-live-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.1);
+}
+
+.kds-live-card.is-new {
+  border-top-color: #2563eb;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.03) 0%, #ffffff 100%);
+}
+
+.kds-live-card.is-preparing {
+  border-top-color: #f59e0b;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.03) 0%, #ffffff 100%);
+}
+
+.kds-live-card.is-ready {
+  border-top-color: #10b981;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, #ffffff 100%);
+}
+
+.kds-live-card.is-served {
+  border-top-color: #64748b;
+  opacity: 0.78;
+}
+
+.kds-live-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kds-live-card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  display: block;
+}
+
+.kds-live-card-order {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.kds-live-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.kds-live-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px dashed #e2e8f0;
+  border-bottom: 1px dashed #e2e8f0;
+  padding: 12px 0;
+}
+
+.kds-live-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kds-live-item-qty {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #e31e24;
+  background: rgba(227, 30, 36, 0.08);
+  padding: 2px 7px;
+  border-radius: 6px;
+  min-width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.kds-live-item-name strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  display: block;
+}
+
+.kds-live-item-name small {
+  font-size: 11px;
+  color: #d97706;
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+
+.kds-live-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.kds-live-card-time {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.kds-live-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e31e24;
+  color: #ffffff;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25);
+  transition: all 0.16s ease;
+}
+
+.kds-live-action-btn:hover {
+  background: #cc161b;
+  transform: translateY(-1px);
+}
+
+.kds-live-action-btn:active {
+  transform: scale(0.97);
+}
+
+.kds-live-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ======================================================
+   KDS Urgency Timers & Alert Pulses
+   ====================================================== */
+@keyframes kds-critical-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.kds-urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.kds-urgency-badge.urgency-normal {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.kds-urgency-badge.urgency-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.kds-urgency-badge.urgency-critical {
+  background: #fee2e2;
+  color: #dc2626;
+  animation: kds-critical-pulse 1.8s infinite;
 }

@@ -7,20 +7,17 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
   const port = Number(process.env.PORT || 3000);
-  const host = '127.0.0.1';
+  const host = '0.0.0.0';
 
   app.enableCors({
-    origin: [
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'http://localhost:5174',
-      'http://127.0.0.1:5174',
-    ],
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    origin: true,
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',
+      'Authorization',
       'x-restaurant-id',
     ],
+    credentials: true,
   });
 
   await app.listen(port, host);
@@ -28,7 +25,7 @@ async function bootstrap(): Promise<void> {
   console.log('======================================');
   console.log(' EBIZ RestaurantOS API');
   console.log(` Server: http://${host}:${port}`);
-  console.log(' Local React CORS: Enabled');
+  console.log(' Local React CORS: Enabled with Authorization');
   console.log('======================================');
 }
 
